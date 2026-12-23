@@ -148,6 +148,10 @@ fun CarLauncherLayout(
                     CarLauncherSettings.openMapForSession()
                     showSplit()
                 }
+                InternalApp.ANDROID_AUTO -> {
+                    CarLauncherSettings.openAaEmbedForSession()
+                    showSplit()
+                }
                 InternalApp.SETTINGS -> { showSplit(); onOpenSettings() }
                 InternalApp.MUSIC -> { contentMode = "UNIFIED"; showPanel("MUSIC") }
                 InternalApp.DASHBOARD -> { contentMode = "UNIFIED"; showPanel("DASHBOARD") }

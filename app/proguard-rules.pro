@@ -26,3 +26,6 @@
 -keepclassmembers class <1> {
     static <1>$Companion Companion;
 }
+
+-keep interface com.andrerinas.openheadunit.embed.** { *; }
+-keep class com.andrerinas.openheadunit.embed.** { *; }

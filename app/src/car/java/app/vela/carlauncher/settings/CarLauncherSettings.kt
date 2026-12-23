@@ -51,6 +51,7 @@ object CarLauncherSettings {
     private const val KEY_WEATHER_ENABLED = "car_launcher_weather_enabled"
     private const val KEY_DUAL_CARD_MODE = "car_launcher_dual_card_mode"
     private const val KEY_COMPANION_QUEUE = "car_launcher_companion_queue_mode"
+    private const val KEY_AA_EMBED_MODE = "car_launcher_aa_embed_mode"
     private const val KEY_EQUALIZER_APP = "car_launcher_equalizer_app"
 
     // Widget Gorunurluk Anahtarlari (CoMaps uyumlu)
@@ -263,8 +264,10 @@ object CarLauncherSettings {
         if (force || !::prefs.isInitialized) {
             prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
             _maplessPreference.value = prefs.getBoolean("car_launcher_mapless_mode", false)
+            _aaEmbedPreference.value = prefs.getBoolean(KEY_AA_EMBED_MODE, false)
             if (!sessionInitialized) {
                 _maplessMode.value = _maplessPreference.value
+                _aaEmbedModu.value = !_maplessPreference.value && _aaEmbedPreference.value
                 sessionInitialized = true
             }
             _maplessMainScreen.value = prefs.getString("car_launcher_mapless_main", "music")
@@ -347,6 +350,10 @@ object CarLauncherSettings {
     }
     private val _maplessMode = MutableStateFlow(false)
     val maplessMode: StateFlow<Boolean> = _maplessMode.asStateFlow()
+    private val _aaEmbedPreference = MutableStateFlow(false)
+    val aaEmbedPreference: StateFlow<Boolean> = _aaEmbedPreference.asStateFlow()
+    private val _aaEmbedModu = MutableStateFlow(false)
+    val aaEmbedModu: StateFlow<Boolean> = _aaEmbedModu.asStateFlow()
     private val _maplessScreen = MutableStateFlow("speedometer")
     val maplessScreen: StateFlow<String> = _maplessScreen.asStateFlow()
 
@@ -355,12 +362,37 @@ object CarLauncherSettings {
         sessionInitialized = true
         initialMapAttempt = false
         _maplessMode.value = false
+        _aaEmbedModu.value = false
+    }
+
+    fun openAaEmbedForSession() {
+        sessionInitialized = true
+        initialMapAttempt = false
+        _maplessMode.value = false
+        _aaEmbedModu.value = true
+    }
+
+    fun setAaEmbedModu(enabled: Boolean) {
+        _aaEmbedPreference.value = enabled
+        _aaEmbedModu.value = enabled
+        if (enabled) {
+            _maplessMode.value = false
+            _maplessPreference.value = false
+        }
+        if (::prefs.isInitialized) {
+            prefs.edit().putBoolean(KEY_AA_EMBED_MODE, enabled).apply {
+                if (enabled) putBoolean("car_launcher_mapless_mode", false)
+            }.apply()
+        }
     }
 
     fun setMaplessMode(enabled: Boolean) {
         _maplessPreference.value = enabled
         // Disabling is immediate; enabling the renderer is deferred until a fresh app process.
-        if (enabled) _maplessMode.value = true
+        if (enabled) {
+            _maplessMode.value = true
+            _aaEmbedModu.value = false
+        }
         if (::prefs.isInitialized) prefs.edit().putBoolean("car_launcher_mapless_mode", enabled).apply()
     }
     fun setMaplessScreen(screen: String) {

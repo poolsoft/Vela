@@ -51,6 +51,7 @@
          silent on a targetSdk-30+ build. Declares we need to see + use TTS engines
          (the dialer/share/map intents resolve via startActivity, no query needed). -->
     <queries>
+        <package android:name="com.andrerinas.headunitrevived" />
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>

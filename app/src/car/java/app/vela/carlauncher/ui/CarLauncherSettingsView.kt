@@ -319,6 +319,7 @@ private fun CarAppearanceSettingsScreen(
 ) {
     val mapless by CarLauncherSettings.maplessPreference.collectAsState()
     val maplessActive by CarLauncherSettings.maplessMode.collectAsState()
+    val aaEmbed by CarLauncherSettings.aaEmbedPreference.collectAsState()
     val maplessMain by CarLauncherSettings.maplessMainScreen.collectAsState()
     val maplessScreen by CarLauncherSettings.maplessScreen.collectAsState()
     val startupScreen by CarLauncherSettings.baslangicEkrani.collectAsState()
@@ -352,6 +353,41 @@ private fun CarAppearanceSettingsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
+            SettingsGroup(title = "Android Auto (Gömülü)") {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val aaKurulu = remember(context) { app.vela.carlauncher.aa.AaKontrol.kuruluMu(context) }
+                ToggleRow(
+                    label = "Open Headunit AA Gömülü Mod",
+                    hint = if (aaKurulu) {
+                        "Harita motorunu başlatmadan (RAM tasarrufu ile) Open Headunit Android Auto görüntüsünü doğrudan Vela harita alanına gömer."
+                    } else {
+                        "Open Headunit (com.andrerinas.headunitrevived) cihazda kurulu değil."
+                    },
+                    checked = aaEmbed,
+                    onCheckedChange = { CarLauncherSettings.setAaEmbedModu(it) }
+                )
+                if (aaKurulu) {
+                    GroupDivider()
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = { app.vela.carlauncher.aa.AaKontrol.uygulamaAyarlariniAc(context) }
+                        ) {
+                            Text("Open Headunit'i Aç")
+                        }
+                        androidx.compose.material3.OutlinedButton(
+                            onClick = { app.vela.carlauncher.aa.AaKontrol.servisiDurdur(context) }
+                        ) {
+                            Text("Servisi Durdur (RAM Boşalt)")
+                        }
+                    }
+                }
+            }
+            Spacer(Modifier.height(16.dp))
             SettingsGroup(title = "Haritasız mod") {
                 ToggleRow(
                     label = "Haritasız çalış",

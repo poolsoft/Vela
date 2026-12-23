@@ -191,8 +191,10 @@ object CarIntegration {
         voiceAudioLevel: Float = 0f,
         content: @Composable () -> Unit
     ) {
-        // Mapless mode replaces the whole map composition, so no renderer or EGL surface starts.
+        // Mapless and AA Embed modes replace the whole map composition, so no renderer or EGL surface starts.
         val mapless by CarLauncherSettings.maplessMode.collectAsState()
+        val aaEmbed by CarLauncherSettings.aaEmbedModu.collectAsState()
+        val geceKarartma by CarLauncherSettings.geceKarartmaEtkin.collectAsState()
         val dikeydeSadeceHarita by CarLauncherSettings.dikeydeSadeceHarita.collectAsState()
         val context = androidx.compose.ui.platform.LocalContext.current
         val failureHost = remember { app.vela.carlauncher.map.MapRendererFailureHost() }
@@ -200,7 +202,15 @@ object CarIntegration {
         val configuration = androidx.compose.ui.platform.LocalConfiguration.current
         val isPortrait = configuration.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT ||
             (configuration.screenWidthDp < configuration.screenHeightDp)
-        val passthroughMode = !enabled || (isPortrait && dikeydeSadeceHarita && !mapless)
+        val passthroughMode = !enabled || (isPortrait && dikeydeSadeceHarita && !mapless && !aaEmbed)
+        androidx.compose.runtime.LaunchedEffect(aaEmbed, geceKarartma) {
+            if (aaEmbed && app.vela.carlauncher.aa.AaKontrol.kuruluMu(context)) {
+                app.vela.carlauncher.aa.AaKontrol.geceModuAyarla(
+                    context,
+                    if (geceKarartma) "night" else "day"
+                )
+            }
+        }
         CarLauncherLayout(
             passthrough = passthroughMode,
             onOpenSettings = onOpenSettings,
@@ -208,7 +218,9 @@ object CarIntegration {
             isVoiceListening = isVoiceListening,
             voiceAudioLevel = voiceAudioLevel,
             haritaIcerigi = {
-                if (mapless) {
+                if (aaEmbed) {
+                    app.vela.carlauncher.ui.AaEmbedMapView(onSettings = onOpenSettings)
+                } else if (mapless) {
                     app.vela.carlauncher.ui.CarMaplessContent(onSettings = onOpenSettings, onOpenMusic = { app.vela.carlauncher.settings.CarLauncherSettings.setMaplessMainScreen("music") })
                 } else {
                     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {

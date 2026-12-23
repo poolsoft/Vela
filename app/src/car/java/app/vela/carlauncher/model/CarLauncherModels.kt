@@ -60,6 +60,7 @@ enum class InternalApp(
     val ikonResId: Int
 ) {
     MAP("internal://map", "Harita", R.drawable.ic_internal_map),
+    ANDROID_AUTO("internal://android_auto", "Android Auto", R.drawable.ic_internal_android_auto),
     SETTINGS("internal://settings", "Ayarlar", R.drawable.ic_internal_settings),
     MUSIC("internal://music", "Müzik", R.drawable.ic_internal_music),
     ANTENNA("internal://antenna", "Anten", R.drawable.ic_internal_antenna),
@@ -68,6 +69,7 @@ enum class InternalApp(
 
     fun getAd(context: Context): String = context.getString(when (this) {
         MAP -> R.string.car_internal_map
+        ANDROID_AUTO -> R.string.car_internal_android_auto
         SETTINGS -> R.string.car_internal_settings
         MUSIC -> R.string.car_internal_music
         ANTENNA -> R.string.car_internal_antenna

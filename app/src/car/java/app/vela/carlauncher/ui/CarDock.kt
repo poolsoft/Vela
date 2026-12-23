@@ -142,6 +142,7 @@ fun CarDock(
                             shortcut.paketAdi == "internal://settings" -> onAyarlarTiklandi()
                             shortcut.paketAdi == "internal://antenna" -> onAntenTiklandi()
                             shortcut.paketAdi == "internal://map" -> app.vela.carlauncher.settings.CarLauncherSettings.openMapForSession()
+                            shortcut.paketAdi == "internal://android_auto" -> app.vela.carlauncher.settings.CarLauncherSettings.openAaEmbedForSession()
                             InternalApp.isInternalUri(shortcut.paketAdi) -> onAyarlarTiklandi()
                             else -> {
                                 try {

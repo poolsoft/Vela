@@ -311,6 +311,7 @@
     <string name="car_permissions_subtitle">Konum, bildirim ve sistem erişim izinleri</string>
     <string name="settings_close">Kapat</string>
     <string name="car_internal_map">Harita</string>
+    <string name="car_internal_android_auto">Android Auto</string>
     <string name="car_sources_title">Müzik kontrolü</string>
     <string name="car_sources_auto">Otomatik takip</string>
     <string name="car_sources_auto_hint">Çalan müziği takip eder. Yoksa Vela Müzik görünür.</string>

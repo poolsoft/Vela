@@ -318,6 +318,7 @@
     <string name="car_permissions_subtitle">Location, notification, and system access permissions</string>
     <string name="settings_close">Close</string>
     <string name="car_internal_map">Map</string>
+    <string name="car_internal_android_auto">Android Auto</string>
     <string name="car_sources_title">Music controls</string>
     <string name="car_sources_auto">Automatic tracking</string>
     <string name="car_sources_auto_hint">Controls follow playing music. With no external music, Vela Music is shown.</string>
